@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bella Italia — Magny-en-Vexin</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f6ead2;color:#2b2118;padding-bottom:110px}
+h1,h2,h3,.serif{font-family:Georgia,serif}
+header{position:sticky;top:0;z-index:20;background:#f6ead2f2;backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e3d2ae}
+.demo{border:1.5px solid #c93a2b;color:#c93a2b;border-radius:999px;padding:6px 10px;font-weight:800;font-size:12px;letter-spacing:2px;margin-right:auto}
+.pill{border:0;border-radius:999px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}
+.red{background:#c93a2b;color:#fff}.cream{background:#fff8ea;color:#173f2a;border:1.5px solid #173f2a}.green{background:#173f2a;color:#fff}.gold{background:#e0aa4e;color:#173f2a}
+.hero{min-height:92vh;background:linear-gradient(#0003,#173f2ae6 78%),url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1200') center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 18px 34px;color:#fff8ea}
+.rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stars{background:#fff3d9;color:#2b2118;border-radius:999px;padding:8px 14px;font-weight:800}.stars span{color:#e0aa4e}
+.hero h1{font-size:64px;line-height:1;margin:18px 0 8px}.hero h1 i{color:#e8b45a}.slogan{font-family:Georgia,serif;font-style:italic;font-size:24px}.addr{margin:16px 0 24px;font-size:17px}
+.bigbtn{width:100%;border:0;border-radius:999px;padding:19px;font-size:19px;font-weight:800;margin-top:12px;cursor:pointer}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:12px}.outline{background:transparent;color:#fff8ea;border:2px solid #fff8ea}
+.banner{background:#c93a2b;color:#fff3d9;text-align:center;font-weight:800;letter-spacing:3px;padding:16px 8px}
+.services{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:34px 10px;gap:8px}.services b{display:block;margin-top:12px}
+.circle{width:76px;height:76px;margin:auto;border:2.5px solid #173f2a;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#173f2a;background:#fff8ea}
+section{padding:18px 14px}.card{border-radius:34px;overflow:hidden;background:#fffaf0;box-shadow:0 10px 30px #0002;margin-bottom:34px}
+.cardhead{padding:30px 24px;color:#fff8ea}.cardhead.redbg{background:#c93a2b}.cardhead.greenbg{background:#173f2a}
+.icon{width:62px;height:62px;border-radius:50%;background:#e0aa4e;display:grid;place-items:center;font-size:28px;margin-bottom:20px}
+.cardhead h2{font-size:42px;margin-bottom:14px}.cardhead p{font-size:18px;line-height:1.55}.small{font-size:15px!important;opacity:.92;margin-top:22px}
+.body{padding:26px 20px}.steps{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:6px;margin-bottom:26px}
+.num{width:46px;height:46px;border-radius:50%;border:2px solid #e3d2ae;display:grid;place-items:center;margin:0 auto 8px;font-weight:800;background:#fff}
+.num.on{background:#c93a2b;color:#fff;border-color:#c93a2b}.steps span{font-size:13px;font-weight:700;color:#776a55}
+.cartbar{background:#173f2a;color:#fff8ea;border-radius:999px;padding:16px 20px;display:flex;justify-content:space-between;font-weight:800;margin-bottom:24px}
+.body h3{font-size:32px;margin:14px 0 20px}.cat{font-family:Georgia,serif;font-size:27px;font-weight:800;margin:28px 0 8px}.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;border-bottom:1.5px dashed #e3d2ae}
+.item b{font-family:Georgia,serif;font-size:23px}.item small{display:block;color:#776a55;margin-top:5px;font-size:15px}.item small em{color:#c93a2b;font-style:normal;font-weight:800}
+.qty{display:flex;align-items:center;gap:12px;font-weight:800}.qty button{width:46px;height:46px;border-radius:50%;border:2.5px solid #173f2a;background:#fff;font-size:24px;color:#173f2a;cursor:pointer}.qty button:disabled{opacity:.25}
+.continue{width:100%;border:0;border-radius:999px;padding:19px;background:#c93a2b;color:#fff;font-size:18px;font-weight:800;margin-top:26px;cursor:pointer}.continue:disabled{background:#dfa49d}
+label{font-weight:800;display:block;margin:16px 0 7px}input,select{width:100%;padding:15px;border:1.5px solid #e3d2ae;border-radius:14px;font-size:16px;background:#fff}
+.dates{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}.date{min-width:82px;border:1.5px solid #e3d2ae;background:#fff;border-radius:18px;padding:14px 6px;text-align:center;cursor:pointer}.date b{font-family:Georgia,serif;font-size:32px;display:block}.date.on{background:#173f2a;color:#fff8ea}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.time{border:1.5px solid #e3d2ae;background:#fff;border-radius:999px;padding:15px 4px;font-weight:800;cursor:pointer}.time.on{background:#c93a2b;color:#fff}
+.note{color:#776a55;margin:12px 0 22px}.confirm{text-align:center;padding:20px 0}.confirm .ok{font-size:54px;color:#173f2a}.confirm p{line-height:1.7;font-size:17px;color:#665b49}
+.menuhead{padding:8px 6px 20px}.menuhead h2{font-size:52px;display:inline}.menuhead span{color:#c93a2b;font-weight:800;margin-left:12px}.menuhead p{color:#776a55;font-size:17px;line-height:1.6;margin-top:12px}
+.menucard{background:#fffaf0;border-radius:28px;padding:24px 20px;margin-bottom:18px}.menucard.dark{background:#173f2a;color:#fff8ea}
+.line{display:flex;align-items:baseline;gap:8px;padding:17px 0;border-bottom:1.5px dashed #e3d2ae}.line b{font-family:Georgia,serif;font-size:24px}.line i{flex:1;border-bottom:2px dotted #d8c9aa}.line span{color:#c93a2b;font-weight:800;white-space:nowrap}.dark .line span{color:#e8b45a}
+.bottom{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bottom button{border:0;border-radius:26px;padding:14px 4px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 24px #0004}.bottom small{display:block;font-weight:600;margin-top:3px;font-size:12px}
+footer{text-align:center;color:#776a55;line-height:1.8;padding:20px}
+</style></head><body>
+<header><span class="demo">DÉMO</span><button class="pill red" onclick="go('commander')">🛍 Commander</button><button class="pill cream" onclick="go('reserver')">📅 Réserver</button><a href="tel:+33134210211"><button class="pill green">📞</button></a></header>
+
+<div class="hero"><div class="rate"><span class="stars"><span>★★★★☆</span> 4,5/5</span><span>Pizzas et accueil salués par les clients</span></div>
+<h1>Bella <i>Italia</i></h1><p class="slogan">« Le Made in Vexin Français »</p><p class="addr">📍 12 Rue de Paris, 95420 Magny-en-Vexin</p>
+<button class="bigbtn red" onclick="go('commander')">🚲 Commander en livraison</button>
+<button class="bigbtn cream" onclick="go('reserver')">📅 Réserver une table</button>
+<div class="half"><a href="tel:+33134210211"><button class="bigbtn outline">📞 Appeler</button></a><button class="bigbtn outline" onclick="go('carte')">Voir la carte ↓</button></div></div>
+
+<div class="banner">🚲 LIVRAISON LE SOIR &nbsp;🍕&nbsp; RAYON DE 10 KM</div>
+<div class="services"><div><div class="circle">🍴</div><b>Sur place</b></div><div><div class="circle">🛍</div><b>À emporter</b></div><div><div class="circle">🚲</div><b>Livraison le soir</b></div></div>
+
+<section id="commander"><div class="card"><div class="cardhead redbg"><div class="icon">🛍</div><h2>Commander</h2>
+<p>Pizzas Ø31 cm et desserts, livrés chez vous ou à retirer au restaurant.</p><p style="margin-top:24px"><b>🚲 Livraison le soir dans un rayon de 10 km</b></p>
+<p class="small">Démo de prospection : la commande est enregistrée dans cette démo, elle n'est pas transmise au restaurant et aucun paiement n'est demandé.</p></div>
+<div class="body"><div class="steps"><div><div class="num on">1</div><span>Vos plats</span></div><div><div class="num">2</div><span>Livraison ou retrait</span></div><div><div class="num">3</div><span>Coordonnées</span></div></div>
+<div class="cartbar"><span id="cartLabel">🛍 Panier vide</span><span id="cartTotal">0,00 €</span></div>
+<h3>Que souhaitez-vous ?</h3><div id="orderMenu"></div>
+<div id="orderStep2" style="display:none"><label>Mode</label><select id="mode" onchange="toggleAddr()"><option>Livraison</option><option>À emporter</option></select>
+<div id="addrBox"><label>Adresse de livraison</label><input id="oaddr" placeholder="Numéro, rue, ville"></div>
+<label>Heure souhaitée</label><select id="otime"><option>19h00</option><option>19h30</option><option>20h00</option><option>20h30</option><option>21h00</option><option>21h30</option></select>
+<label>Nom</label><input id="oname" placeholder="Votre nom"><label>Téléphone</label><input id="ophone" type="tel" placeholder="06 00 00 00 00"></div>
+<button class="continue" id="orderBtn" disabled onclick="orderNext()">Choisissez au moins un plat</button>
+<div class="confirm" id="orderOk" style="display:none"><div class="ok">✓</div><h3>Commande reçue</h3><p id="orderRecap"></p></div>
+</div></div></section>
+
+<section id="reserver"><div class="card"><div class="cardhead greenbg"><div class="icon">📅</div><h2>Réserver une table</h2>
+<p>Du mardi au samedi, le midi et le soir. Trois étapes, moins d'une minute.</p>
+<p class="small">Démo de prospection : la réservation est enregistrée dans cette démo, elle n'est pas transmise au restaurant.</p></div>
+<div class="body"><div class="steps"><div><div class="num on">1</div><span>Jour &amp; heure</span></div><div><div class="num">2</div><span>Personnes</span></div><div><div class="num">3</div><span>Coordonnées</span></div></div>
+<h3>Quel jour ?</h3><div class="dates" id="dates"></div><p class="note">Fermé le dimanche et le lundi : ces jours ne sont pas proposés.</p>
+<h3>À quelle heure ?</h3><p class="note">☀ MIDI · 12H – 14H</p><div class="times" id="lunch"></div>
+<p class="note" style="margin-top:22px">🌙 SOIR · 19H – 22H</p><div class="times" id="dinner"></div>
+<div id="resaStep2" style="display:none"><label>Nombre de personnes</label><select id="rpeople"><option>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes et +</option></select>
+<label>Nom</label><input id="rname" placeholder="Votre nom"><label>Téléphone</label><input id="rphone" type="tel" placeholder="06 00 00 00 00"></div>
+<button class="continue" id="resaBtn" onclick="resaNext()">Continuer</button>
+<div class="confirm" id="resaOk" style="display:none"><div class="ok">✓</div><h3>Table réservée</h3><p id="resaRecap"></p></div>
+</div></div></section>
+
+<section id="carte"><div class="menuhead"><h2>La carte</h2><span>Pizzas Ø31 cm · à partir de 10,90 €</span>
+<p>Toutes nos pizzas font 31 cm de diamètre, entre 10,90 € et 14,90 €.</p></div><div id="fullMenu"></div></section>
+
+<footer><b class="serif" style="font-size:22px;color:#2b2118">Bella Italia</b><br>12 Rue de Paris, 95420 Magny-en-Vexin<br>01 34 21 02 11<br>Du mardi au samedi · 12h-14h / 19h-22h</footer>
+
+<div class="bottom"><button class="red" onclick="go('commander')">🚲 Commander<small>Livraison le soir</small></button>
+<button class="gold" onclick="go('reserver')">📅 Réserver<small>Midi &amp; soir</small></button>
+<a href="tel:+33134210211"><button class="green" style="width:100%">📞 Appeler<small>01 34 21 02 11</small></button></a></div>
+
+<script>
+const cats=[
+["Base tomate","#c93a2b",[["Margherita",10.90],["Neptune",13.90],["Calzone",13.50],["Regina",12.90],["Diavola",13.90],["Végétarienne",12.50]]],
+["Base crème","#173f2a",[["Carbonara",13.90],["Tartiflette",14.90],["Raclette",14.90],["Camembert",13.50]]],
+["Desserts","#e0aa4e",[["Tiramisu Spéculoos Maison",6],["Pizza Nutella",5]]]];
+let items=[],cart={};
+cats.forEach(c=>c[2].forEach(p=>items.push({name:p[0],price:p[1],cat:c[0]})));
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+let om=document.getElementById('orderMenu'),idx=0;
+cats.forEach(c=>{om.innerHTML+=`<div class="cat"><span class="dot" style="background:${c[1]}"></span>${c[0]}</div>`;
+c[2].forEach(p=>{let i=idx++;om.innerHTML+=`<div class="item"><div><b>${p[0]}</b><small>${c[0]=='Desserts'?'Dessert':'Pizza Ø31 cm'} · <em>${eur(p[1])}</em></small></div>
+<div class="qty"><button id="minus${i}" disabled onclick="chg(${i},-1)">−</button><span id="q${i}">0</span><button onclick="chg(${i},1)">+</button></div></div>`})});
+function chg(i,d){cart[i]=Math.max(0,(cart[i]||0)+d);document.getElementById('q'+i).textContent=cart[i];document.getElementById('minus'+i).disabled=!cart[i];renderCart()}
+function renderCart(){let n=0,t=0;for(let i in cart){n+=cart[i];t+=cart[i]*items[i].price}
+document.getElementById('cartLabel').textContent=n?`🛍 ${n} article${n>1?'s':''}`:'🛍 Panier vide';
+document.getElementById('cartTotal').textContent=eur(t);let b=document.getElementById('orderBtn');
+if(document.getElementById('orderStep2').style.display=='none'){b.disabled=!n;b.textContent=n?'Continuer · '+eur(t):'Choisissez au moins un plat'}}
+function toggleAddr(){document.getElementById('addrBox').style.display=document.getElementById('mode').value=='Livraison'?'block':'none'}
+let orderStage=1;
+function orderNext(){if(orderStage==1){orderStage=2;document.getElementById('orderStep2').style.display='block';
+document.getElementById('orderBtn').textContent='Confirmer la commande';document.getElementById('orderStep2').scrollIntoView({behavior:'smooth'});return}
+let name=document.getElementById('oname').value;if(!name)return alert('Indiquez votre nom.');
+document.getElementById('orderBtn').style.display='none';document.getElementById('orderOk').style.display='block';
+document.getElementById('orderRecap').innerHTML=`Merci ${name} !<br>${document.getElementById('mode').value} · ${document.getElementById('otime').value}<br>Total : ${document.getElementById('cartTotal').textContent}`}
+// Dates : 10 prochains jours ouverts (fermé dimanche et lundi)
+let selDate='',selTime='12h00';const days=['DIM','LUN','MAR','MER','JEU','VEN','SAM'],months=['JANV','FÉVR','MARS','AVR','MAI','JUIN','JUIL','AOÛT','SEPT','OCT','NOV','DÉC'];
+let d=new Date(),added=0,datesEl=document.getElementById('dates');
+while(added<10){if(d.getDay()!=0&&d.getDay()!=1){let label=days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()];
+datesEl.innerHTML+=`<div class="date ${added==0?'on':''}" onclick="pickDate(this,'${label}')"><small>${days[d.getDay()]}</small><b>${d.getDate()}</b><small>${months[d.getMonth()]}</small></div>`;
+if(added==0)selDate=label;added++}d.setDate(d.getDate()+1)}
+function pickDate(el,label){document.querySelectorAll('.date').forEach(x=>x.classList.remove('on'));el.classList.add('on');selDate=label}
+[['lunch',['12h00','12h30','13h00','13h30']],['dinner',['19h00','19h30','20h00','20h30','21h00','21h30']]].forEach(g=>{
+g[1].forEach(t=>document.getElementById(g[0]).innerHTML+=`<button class="time ${t=='12h00'?'on':''}" onclick="pickTime(this,'${t}')">${t}</button>`)});
+function pickTime(el,t){document.querySelectorAll('.time').forEach(x=>x.classList.remove('on'));el.classList.add('on');selTime=t}
+let resaStage=1;
+function resaNext(){if(resaStage==1){resaStage=2;document.getElementById('resaStep2').style.display='block';
+document.getElementById('resaBtn').textContent='Confirmer la réservation';document.getElementById('resaStep2').scrollIntoView({behavior:'smooth'});return}
+let name=document.getElementById('rname').value;if(!name)return alert('Indiquez votre nom.');
+document.getElementById('resaBtn').style.display='none';document.getElementById('resaOk').style.display='block';
+document.getElementById('resaRecap').innerHTML=`Merci ${name} !<br>${selDate} · ${selTime}<br>${document.getElementById('rpeople').value}`}
+let fm=document.getElementById('fullMenu');
+cats.forEach((c,ci)=>{let h=`<div class="menucard ${ci==1?'dark':''}"><div class="cat"><span class="dot" style="background:${ci==1?'#fff8ea':c[1]}"></span>${c[0]}</div>`;
+c[2].forEach(p=>h+=`<div class="line"><b>${p[0]}</b><i></i><span>${c[0]=='Desserts'?'':'Ø31 '}${eur(p[1])}</span></div>`);
+fm.innerHTML+=h+'</div>'});
+</script></body></html>
